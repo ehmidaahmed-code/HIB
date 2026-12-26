@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>نموذج التقرير الشهري الفني والمالي — HIB</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Cairo', Arial, sans-serif; direction: rtl; background: #0f172a; color: #0f172a; margin: 0; padding: 16px; }
+  .toolbar { max-width: 210mm; margin: 0 auto 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; background: #1e293b; color: #fff; padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.15); }
+  .btn { border: 0; border-radius: 10px; padding: 8px 14px; font-family: inherit; font-weight: 900; font-size: 12px; cursor: pointer; }
+  .btn-gold { background: #f59e0b; color: #0f172a; }
+  .btn-green { background: #10b981; color: #fff; }
+  .page { width: 210mm; min-height: 280mm; margin: 0 auto 14px; background: #fff; padding: 8mm 10mm; border: 2px solid #0f172a; border-radius: 6px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.45); font-size: 10.5px; line-height: 1.42; letter-spacing: -0.01em; }
+  .watermark { position: absolute; left: 50%; top: 52%; transform: translate(-50%,-50%); width: 115mm; opacity: 0.06; pointer-events: none; }
+  .hdr { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; position: relative; }
+  .hdr img.logo { position: absolute; right: 2px; top: 0; width: 58px; height: 58px; object-fit: contain; }
+  .title-box { display: inline-block; border: 2px solid #0f172a; border-radius: 10px; padding: 6px 18px; font-weight: 900; font-size: 14px; margin-top: 8px; background: #f8fafc; }
+  h3 { font-size: 11.5px; margin: 7px 0 3px; border-bottom: 1.5px solid #0f172a; padding-bottom: 2px; }
+  .row { display: flex; gap: 8px; align-items: center; margin-bottom: 3px; flex-wrap: wrap; }
+  .row label { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 180px; }
+  input[type=text], input[type=number], textarea { border: 0; border-bottom: 1px dotted #334155; font-family: inherit; font-size: 10.5px; background: transparent; outline: none; flex: 1; padding: 0px 3px; color: #0f172a; }
+  textarea { border: 1px dotted #475569; border-radius: 6px; width: 100%; padding: 6px; }
+  .pill { border: 1.5px solid #0f172a; border-radius: 8px; padding: 3px 10px; display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; text-align: center; margin-top: 16px; padding-top: 12px; border-top: 2px solid #0f172a; }
+  .pnum { text-align: center; font-size: 11px; color: #334155; margin-top: 12px; font-weight: 700; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none !important; }
+    .page { box-shadow: none; border-radius: 0; margin: 0; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div><b>نموذج التقرير الشهري الفني والمالي طبق الأصل</b> — قابل للتعبئة والطباعة A4 والحفظ</div>
+  <div style="display:flex;gap:8px;">
+    <button class="btn btn-green" onclick="saveAndSend()">حفظ وإرسال نسخة لقسم المتابعة</button>
+    <button class="btn btn-gold" onclick="window.print()">طباعة / حفظ PDF (A4)</button>
+  </div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <img src="hib_logo_transparent.png" class="watermark" onerror="this.style.display='none'"/>
+  <div class="hdr">
+    <img src="hib_logo_transparent.png" class="logo" onerror="this.style.display='none'"/>
+    <div style="font-size:16px;font-weight:900">وزارة الإسكان والتعمير</div>
+    <div style="font-size:14px;font-weight:900">جهاز تنفيذ مشروعات الإسكان والمرافق</div>
+    <div style="font-size:12px;font-weight:700">إدارة المتابعة والتقييم</div>
+    <div style="font-size:12px;font-weight:700;margin-top:4px">
+      تقرير شهر (<input id="s_month" type="text" style="width:70px;text-align:center" value="12 / 2026م"/>)،
+      رقم التسلسلي للتقرير (<input id="s_serial" type="text" style="width:60px;text-align:center" value="001"/>) —
+      مكتب الجهاز / <input id="s_office" type="text" style="width:120px;text-align:center" value="الجبل الغربي"/>
+    </div>
+    <div class="title-box">تقرير شهري فني ومالي معد من قبل المهندس المشرف على المشروعات التي يتم الصرف عليها من قبل المكاتب</div>
+  </div>
+  <div style="margin:10px 0"><b>مقدمة:</b> محتوى التقرير الفني المالي الشهري يجب أن يكون محتوى فعلي ويحمل دقة البيانات الواردة فيه وكل ما يخالف ذلك سيؤثر سلباً على إحالة هذه البيانات للإدارات المختصة للعمل بها.</div>
+  <h3>أولاً: بيانات العقد</h3>
+  <div class="row"><label>اسم المشروع: <input id="s_proj" type="text"/></label></div>
+  <div class="row"><label>المنطقة: <input id="s_region" type="text" value="الجبل الغربي"/></label><label>البلدية: <input id="s_muni" type="text"/></label></div>
+  <div class="row"><label>إحداثيات موقع المشروع: <input type="text"/></label></div>
+  <div class="row"><label>رقم العقد: <input type="text"/></label><label>تاريخ التعاقد: <input type="text"/></label></div>
+  <div class="row" style="margin:8px 0">
+    <b>نوع التعاقد:</b>
+    <label class="pill"><input type="radio" name="ctype"/> مناقصة عامة</label>
+    <label class="pill"><input type="radio" name="ctype"/> مناقصة محدودة</label>
+    <label class="pill"><input type="radio" name="ctype"/> الممارسة</label>
+    <label class="pill"><input type="radio" name="ctype"/> التكليف المباشر</label>
+  </div>
+  <div class="row"><label>قيمة العقد الأصلي (د.ل): <input type="text"/></label></div>
+  <div class="row"><label>القيمة الإضافية للعقد (د.ل): <input type="text"/></label></div>
+  <div class="row"><label>قيمة العقد بعد الإضافات (د.ل): <input type="text"/></label></div>
+  <div>الأوامر التعديلية التي تم اعتمادها ونسبتها وقيمتها:</div>
+  <div class="row">1. <input type="text"/></div>
+  <div class="row">2. <input type="text"/></div>
+  <div>الأوامر التعديلية التي تحت الإجراء ونسبتها وقيمتها:</div>
+  <div class="row">1. <input type="text"/></div>
+  <div class="row">2. <input type="text"/></div>
+  <div class="row"><label>المرحلة التي بها الأوامر التعديلية: <input type="text"/></label></div>
+  <div class="row"><label>اسم الجهة المنفذة وجنسيتها: <input id="s_cont" type="text"/></label></div>
+  <div class="row"><label>تاريخ تسليم الموقع للجهة المنفذة: <input type="text"/></label></div>
+  <div class="pnum">الصفحة 1 من 5</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <img src="hib_logo_transparent.png" class="watermark" onerror="this.style.display='none'"/>
+  <div class="row"><label>تاريخ مباشرة العمل الفعلي: <input type="text"/></label></div>
+  <div class="row"><label>عدد العمالة المتواجدة في الموقع: <input type="text"/></label></div>
+  <div class="row"><b>مدى توفر الآليات في الموقع:</b>
+    <label class="pill"><input type="radio" name="eq"/> ممتاز</label>
+    <label class="pill"><input type="radio" name="eq"/> جيد جداً</label>
+    <label class="pill"><input type="radio" name="eq"/> جيد</label>
+    <label class="pill"><input type="radio" name="eq"/> مقبول</label>
+  </div>
+  <div class="row"><label>مطابقة الآليات للاشتراطات المعمول بها: <input type="text"/></label></div>
+  <div class="row"><label>مدة تنفيذ العقد: <input type="text"/></label></div>
+  <div class="row"><label>تاريخ انتهاء المقرر حسب العقد الأصلي: <input type="text"/></label></div>
+  <div>مرفق التمديدات:</div>
+  <div class="row">1. رقم القرار <input type="text"/> الفترة من <input type="text"/> إلى <input type="text"/></div>
+  <div class="row">2. رقم القرار <input type="text"/> الفترة من <input type="text"/> إلى <input type="text"/></div>
+  <div class="row">3. رقم القرار <input type="text"/> الفترة من <input type="text"/> إلى <input type="text"/></div>
+  <div class="row"><label>تاريخ التوقيع على محضر تفعيل العقد: <input type="text"/></label></div>
+  <div class="row"><label>تاريخ المباشرة الفعلية بعد التوقف: <input type="text"/></label></div>
+  <h3>ثانياً: الموقف التصميمي</h3>
+  <div class="row"><label>موقف اعتماد المخططات: <input type="text"/></label></div>
+  <div class="row"><label>التصاميم المنجزة: <input type="text"/></label></div>
+  <div class="row"><label>التصاميم التي لم تنجز بعد: <input type="text"/></label></div>
+  <div class="row"><label>نسبة إنجاز التصاميم: <input type="text"/></label></div>
+  <h3>ثالثاً: الموقف التنفيذي</h3>
+  <div class="row"><b>حالة سير العمل بالمشروع:</b>
+    <label class="pill"><input type="radio" name="st" value="جاري"/> جاري</label>
+    <label class="pill"><input type="radio" name="st" value="متوقف"/> متوقف</label>
+    <label class="pill"><input type="radio" name="st" value="لم يبدأ"/> لم يبدأ</label>
+    <label class="pill"><input type="radio" name="st" value="منتهي"/> منتهي</label>
+  </div>
+  <div class="row"><label>مكونات المشروع: <input type="text"/></label></div>
+  <div class="row"><label>بيان الأعمال المنفذة وكمياتها: <input type="text"/></label></div>
+  <div class="row"><label>بيان الأعمال المستهدفة: <input type="text"/></label></div>
+  <div class="row"><label>حصر العوائق وفتح المسارات: <input type="text"/></label></div>
+  <div class="row"><label>نسبة الإنجاز الفنية للعقد (%): <input id="s_tech" type="text"/></label></div>
+  <div class="row"><label>نسبة الإنجاز الفنية للأمر التعديلي (%): <input type="text"/></label></div>
+  <div class="row"><b>تقييم الشركة:</b>
+    <label class="pill"><input type="radio" name="ev"/> ممتاز</label>
+    <label class="pill"><input type="radio" name="ev"/> جيد جداً</label>
+    <label class="pill"><input type="radio" name="ev"/> جيد</label>
+    <label class="pill"><input type="radio" name="ev"/> مقبول</label>
+  </div>
+  <div class="row"><label>الإنذارات الصادرة للشركة: <input type="text"/></label></div>
+  <div class="pnum">الصفحة 2 من 5</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <img src="hib_logo_transparent.png" class="watermark" onerror="this.style.display='none'"/>
+  <div class="row"><b>مدى تطابق إنجاز الأعمال بالجدول الزمني:</b>
+    <label class="pill"><input type="radio" name="sc"/> مطابق</label>
+    <label class="pill"><input type="radio" name="sc"/> متأخر</label>
+    <label class="pill"><input type="radio" name="sc"/> متقدم</label>
+  </div>
+  <div class="row"><label>(مع توضيح سبب التأخير إن وجد): <input type="text"/></label></div>
+  <h3>رابعاً: الموقف المالي</h3>
+  <div class="row"><label>قيمة العقد الأصلي (د.ل): <input type="text"/></label></div>
+  <div class="row"><label>إجمالي المستخلصات المعتمدة (د.ل): <input type="text"/></label></div>
+  <div class="row"><label>قيمة المستخلص خلال هذا الشهر (د.ل): <input type="text"/></label></div>
+  <div class="row"><label>إجمالي المدفوعات (د.ل): <input id="s_paid" type="text"/></label></div>
+  <div class="row"><label>السلف الممنوحة (د.ل): <input type="text"/></label></div>
+  <div class="row"><label>المسدد من السلف (د.ل): <input type="text"/></label></div>
+  <div class="row"><label>قيمة الدفعة المقدمة (د.ل): <input type="text"/></label></div>
+  <div class="row"><label>تاريخ صرف الدفعة المقدمة: <input type="text"/></label></div>
+  <div class="row"><label>الاعتمادات المستندية: <input type="text"/></label></div>
+  <div class="row"><label>عدد وقيمة المستخلصات المنفذة والمسددة: <input type="text"/></label></div>
+  <div class="row"><label>عدد وقيمة المستخلصات المنفذة والغير مسددة: <input type="text"/></label></div>
+  <div class="row"><label>باقي الالتزام (د.ل): <input type="text"/></label></div>
+  <div class="row"><label>نسبة الإنجاز المالية (%): <input type="text"/></label></div>
+  <h3>خامساً: المشاكل والصعوبات التي تواجه المشروع</h3>
+  <textarea id="s_probs" rows="2"></textarea>
+  <h3>سادساً: الإجراءات المتخذة</h3>
+  <textarea rows="2"></textarea>
+  <h3>سابعاً: المقترحات لتسريع العمل بالمشروع وحل المشاكل وتذليل الصعوبات</h3>
+  <textarea rows="2"></textarea>
+  <h3>ثامناً: التوصيات</h3>
+  <textarea id="s_recs" rows="2"></textarea>
+  <div class="pnum">الصفحة 3 من 5</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <img src="hib_logo_transparent.png" class="watermark" onerror="this.style.display='none'"/>
+  <h3>تاسعاً: المرفقات</h3>
+  <div class="grid2" style="font-size:13px;margin:12px 0">
+    <label><input type="checkbox"/> صور فوتوغرافية</label>
+    <label><input type="checkbox"/> نسخ من الاختبارات</label>
+    <label><input type="checkbox"/> محاضر الاجتماعات</label>
+    <label><input type="checkbox"/> الجدول الزمني للمشروع</label>
+    <label><input type="checkbox"/> المقايسة التقديرية</label>
+    <label><input type="checkbox"/> الإنذارات وسبب الإنذارات</label>
+    <label><input type="checkbox"/> التمديدات</label>
+    <label><input type="checkbox"/> إذن الصرف</label>
+    <label><input type="checkbox"/> الأوامر التعديلية</label>
+    <label><input type="checkbox"/> دفتر الزيارات</label>
+    <label><input type="checkbox"/> محضر التسليم الابتدائي</label>
+    <label><input type="checkbox"/> إرفاق التقرير في قرص مدمج</label>
+  </div>
+  <div style="text-align:center;font-weight:900;margin:28px 0 18px;border-top:1px solid #334155;padding-top:10px">انتهى التقرير</div>
+  <div class="grid3">
+    <div>
+      <b>المهندس المشرف</b><br/><br/>
+      الاسم: <input id="s_eng" type="text" style="width:120px"/><br/>
+      التاريخ: <input type="text" style="width:110px"/><br/>
+      التوقيع: <input type="text" style="width:110px"/>
+    </div>
+    <div>
+      <b>رئيس قسم المرافق / مكتب</b><br/><br/>
+      الاسم: <input type="text" style="width:120px"/><br/>
+      التاريخ: <input type="text" style="width:110px"/><br/>
+      التوقيع والختم: <input type="text" style="width:100px"/>
+    </div>
+    <div>
+      <b>اعتماد / مدير المكتب</b><br/><br/>
+      الاسم: <input type="text" style="width:120px"/><br/>
+      التاريخ: <input type="text" style="width:110px"/><br/>
+      التوقيع والختم: <input type="text" style="width:100px"/>
+    </div>
+  </div>
+  <div class="pnum" style="margin-top:80px">الصفحة 4 من 5</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <img src="hib_logo_transparent.png" class="watermark" onerror="this.style.display='none'"/>
+  <h3>ملاحظات:</h3>
+  <ol style="font-size:14px;line-height:2.2">
+    <li>تُرفق المقايسة التقديرية في التقرير لمرة واحدة، ما لم يطرأ عليها أي تعديل.</li>
+    <li>تُرفق الأوامر التعديلية في التقرير لمرة واحدة فقط، في حال توفرها.</li>
+    <li>يُرفق محضر التسليم الابتدائي عند استكمال المشروع.</li>
+    <li>مرفق نسخة إلكترونية على قرص مدمج للتعبئة الإلكترونية.</li>
+  </ol>
+  <div style="text-align:center;color:#64748b;font-size:11px;margin-top:200px">
+    جهاز تنفيذ مشروعات الإسكان والمرافق — مكتب الجبل الغربي • Developed by أحمد احميدة
+  </div>
+  <div class="pnum" style="margin-top:40px">الصفحة 5 من 5</div>
+</div>
+
+<script>
+function saveAndSend() {
+  const g = id => (document.getElementById(id) || {}).value || '';
+  const rec = {
+    id: 'MR-A4-' + Date.now(),
+    source: 'النموذج المستقل (A4)',
+    submittedAt: new Date().toLocaleString('ar-LY'),
+    month: g('s_month'),
+    serial: g('s_serial'),
+    projectName: g('s_proj') || 'مشروع بدون اسم',
+    municipality: g('s_muni'),
+    contractor: g('s_cont'),
+    engineer: g('s_eng'),
+    techPct: g('s_tech'),
+    paid: g('s_paid'),
+    status: (document.querySelector('input[name="st"]:checked') || {}).value || '',
+    problems: g('s_probs'),
+    recommendations: g('s_recs')
+  };
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem('HIB_SUBMITTED_MONTHLY_REPORTS') || '[]'); } catch(e) {}
+  arr.unshift(rec);
+  try {
+    localStorage.setItem('HIB_SUBMITTED_MONTHLY_REPORTS', JSON.stringify(arr));
+    new BroadcastChannel('HIB_SYNC_BUS').postMessage({ type: 'monthly_report_saved', ts: Date.now() });
+  } catch(e) {}
+  alert('تم حفظ وإرسال نسخة التقرير الشهري إلى قسم المتابعة والأرشيف بالمنصة!');
+}
+</script>
+</body>
+</html>

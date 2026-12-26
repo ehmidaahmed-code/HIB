@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>لائحة الأسعار الاسترشادية 2026 — قرار مجلس الوزراء رقم (355)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family:'Cairo',Arial,sans-serif; background:#0b1220; color:#f8fafc; margin:0; padding:16px; direction:rtl; }
+  .wrap { max-width:1200px; margin:0 auto; space-y:14px; }
+  .hero { background:linear-gradient(135deg,#0f172a,#3b1d12); border:1px solid rgba(251,191,36,.4); border-radius:18px; padding:18px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .card { background:#0f172a; border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:16px; margin-bottom:14px; }
+  .warn { background:rgba(159,18,57,.28); border:1px solid rgba(251,113,133,.5); border-radius:12px; padding:12px; font-size:13px; color:#fecdd3; font-weight:700; margin-bottom:12px; }
+  .btn { border:0; border-radius:10px; padding:8px 14px; font-family:inherit; font-weight:900; font-size:12px; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn-gold { background:#f59e0b; color:#0f172a; }
+  .btn-dark { background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,.15); }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  th { background:#020617; color:#fcd34d; padding:8px; text-align:center; border-bottom:1px solid rgba(255,255,255,.15); }
+  td { padding:7px 8px; border-bottom:1px solid rgba(255,255,255,.06); text-align:center; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  @media(max-width:860px){ .grid2,.grid4{ grid-template-columns:1fr; } }
+  input, select { width:100%; padding:9px 10px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:#020617; color:#fff; font-family:inherit; font-size:12px; }
+  .foot { text-align:center; color:#94a3b8; font-size:11px; margin-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div style="display:flex;align-items:center;gap:12px">
+      <img src="hib_logo_transparent.png" alt="HIB" style="width:52px;height:52px;object-fit:contain" onerror="this.style.display='none'"/>
+      <div>
+        <div style="color:#fcd34d;font-size:11px;font-weight:900">ملف رسمي منفصل — سنة 2026م • صادر في 2026/07/05م</div>
+        <h1 style="margin:4px 0;font-size:20px;font-weight:900">قرار مجلس الوزراء رقم (355) لسنة 2026م — لائحة الأسعار الاسترشادية</h1>
+        <div style="font-size:12px;color:#cbd5e1">يحل محل القرار رقم (430) لسنة 2023م • مع حاسبة البيتومين وعدم الرجعية</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="window.print()">طباعة A4</button>
+      <a class="btn btn-dark" href="hib_regulation_2023.html">فتح لائحة 2023م</a>
+    </div>
+  </div>
+
+  <div class="warn">
+    تنبيه المادة (2) — مبدأ عدم الرجعية: لا تسري أحكام هذه اللائحة على الأعمال المنفذة قبل تاريخ صدورها (2026/07/05م). أي أمر تعديلي لمشروع قديم يتطلب إرفاق <b>نموذج إثبات الحالة</b> وإثبات تاريخ التنفيذ الفعلي بعد صدور القرار.
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 8px;font-size:16px;color:#fcd34d">فاحص أهلية الأمر التعديلي لتطبيق أسعار 2026م (إثبات الحالة)</h2>
+    <div class="grid4">
+      <div><label style="font-size:11px;color:#cbd5e1">تاريخ تنفيذ الأعمال الفعلي</label><input id="execDate" type="date" value="2026-08-01" onchange="checkRetro()"/></div>
+      <div><label style="font-size:11px;color:#cbd5e1">رقم نموذج إثبات الحالة</label><input id="proofNo" type="text" placeholder="مثال: 14 / 2026"/></div>
+      <div><label style="font-size:11px;color:#cbd5e1">القيمة التقديرية للأمر التعديلي (د.ل)</label><input id="voVal" type="number" value="0"/></div>
+      <div style="display:flex;align-items:end"><div id="retroOut" style="width:100%;padding:9px;border-radius:10px;background:#020617;border:1px solid rgba(255,255,255,.15);font-size:11.5px"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 8px;font-size:16px;color:#6ee7b7">حاسبة فروقات أسعار البيتومين (ص113 — السعر المرجعي 5,000 د.ل/طن ±10%)</h2>
+    <div class="grid4">
+      <div><label style="font-size:11px;color:#cbd5e1">نوع المادة / الخلطة</label><select id="bMix"><option>MCO</option><option>BINDER</option><option>RC2</option><option>wearing</option></select></div>
+      <div><label style="font-size:11px;color:#cbd5e1">السعر الفعلي الحالي (د.ل/طن)</label><input id="bPrice" type="number" value="5800" oninput="calcBit()"/></div>
+      <div><label style="font-size:11px;color:#cbd5e1">الكمية (طن)</label><input id="bQty" type="number" value="100" oninput="calcBit()"/></div>
+      <div style="padding:8px;border-radius:10px;background:#020617;border:1px solid rgba(245,158,11,.3);font-size:11px">العتبة المسموحة:<br/><b style="color:#fcd34d">4,500 – 5,500 د.ل/طن</b></div>
+    </div>
+    <div id="bitOut" style="margin-top:10px;padding:10px;border-radius:10px;background:#020617;border:1px solid rgba(255,255,255,.1);font-size:12px"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px">نسب تكاليف الأعمال الهندسية — المباني (ص108)</h3>
+      <table>
+        <thead><tr><th>التكلفة</th><th>مبدئية</th><th>تفصيلية</th><th>كميات</th><th>MEP</th><th>المجموع</th><th>إشراف</th><th>إدارة</th></tr></thead>
+        <tbody>
+          <tr><td>حتى 1M د.ل</td><td>1.25%</td><td>1.50%</td><td>0.25%</td><td>0.50%</td><td><b style="color:#6ee7b7">3.50%</b></td><td>3.50%</td><td>—</td></tr>
+          <tr><td>1M – 5M د.ل</td><td>1.00%</td><td>1.50%</td><td>0.25%</td><td>0.50%</td><td><b style="color:#6ee7b7">3.25%</b></td><td>3.50%</td><td>—</td></tr>
+          <tr><td>5M – 10M د.ل</td><td>0.85%</td><td>1.40%</td><td>0.25%</td><td>0.50%</td><td><b style="color:#6ee7b7">3.00%</b></td><td>3.00%</td><td>—</td></tr>
+          <tr><td>10M – 50M د.ل</td><td>0.75%</td><td>1.25%</td><td>0.25%</td><td>0.50%</td><td><b style="color:#6ee7b7">2.75%</b></td><td>3.00%</td><td>0.75%</td></tr>
+          <tr><td>50M – 100M د.ل</td><td>0.60%</td><td>1.00%</td><td>0.20%</td><td>0.40%</td><td><b style="color:#6ee7b7">2.20%</b></td><td>1.85%</td><td>0.60%</td></tr>
+          <tr><td>100M – 500M د.ل</td><td>0.45%</td><td>0.75%</td><td>0.15%</td><td>0.35%</td><td><b style="color:#6ee7b7">1.70%</b></td><td>1.75%</td><td>0.50%</td></tr>
+          <tr><td>&gt; 500M د.ل</td><td>0.40%</td><td>0.70%</td><td>0.15%</td><td>0.35%</td><td><b style="color:#6ee7b7">1.60%</b></td><td>1.50%</td><td>0.50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px">نسب تكاليف الأعمال الهندسية — المرافق (ص109)</h3>
+      <table>
+        <thead><tr><th>التكلفة</th><th>مبدئية</th><th>تفصيلية</th><th>كميات</th><th>MEP</th><th>المجموع</th><th>إشراف</th><th>إدارة</th></tr></thead>
+        <tbody>
+          <tr><td>حتى 1M د.ل</td><td>1.25%</td><td>1.45%</td><td>0.25%</td><td>0.50%</td><td><b style="color:#7dd3fc">3.45%</b></td><td>4.00%</td><td>—</td></tr>
+          <tr><td>1M – 5M د.ل</td><td>1.00%</td><td>1.45%</td><td>0.25%</td><td>0.50%</td><td><b style="color:#7dd3fc">3.20%</b></td><td>4.00%</td><td>—</td></tr>
+          <tr><td>5M – 10M د.ل</td><td>0.80%</td><td>1.35%</td><td>0.25%</td><td>0.50%</td><td><b style="color:#7dd3fc">2.90%</b></td><td>3.50%</td><td>—</td></tr>
+          <tr><td>10M – 50M د.ل</td><td>0.70%</td><td>1.20%</td><td>0.25%</td><td>0.50%</td><td><b style="color:#7dd3fc">2.65%</b></td><td>3.00%</td><td>0.75%</td></tr>
+          <tr><td>50M – 100M د.ل</td><td>0.55%</td><td>1.00%</td><td>0.20%</td><td>0.40%</td><td><b style="color:#7dd3fc">2.15%</b></td><td>2.30%</td><td>0.60%</td></tr>
+          <tr><td>100M – 500M د.ل</td><td>0.45%</td><td>0.80%</td><td>0.15%</td><td>0.35%</td><td><b style="color:#7dd3fc">1.75%</b></td><td>2.00%</td><td>0.50%</td></tr>
+          <tr><td>&gt; 500M د.ل</td><td>0.40%</td><td>0.70%</td><td>0.15%</td><td>0.35%</td><td><b style="color:#7dd3fc">1.60%</b></td><td>1.75%</td><td>0.50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 6px;font-size:14px">علاوات المناطق المعتمدة (60 نطاقاً — بالإضافة إلى علاوة تعدد المواقع 3.00% لأكثر من 3 مواقع متباعدة ≥50 كم)</h3>
+    <div style="max-height:300px;overflow:auto">
+      <table>
+        <thead><tr><th style="text-align:right">المنطقة</th><th style="text-align:right">المدن والبلديات</th><th>العلاوة (%)</th></tr></thead>
+        <tbody id="raTb"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">جهاز تنفيذ مشروعات الإسكان والمرافق — مكتب الجبل الغربي • Developed by أحمد احميدة</div>
+</div>
+
+<script>
+const RA = [{"region":"المناطق الغربية","cities":"طرابلس - تاجوراء - جنزور - السواني - الزاوية - بن غشير - سيدي السائح - سوق الخميس","pct":2.2},{"region":"المناطق الغربية","cities":"الخمس - القره بوللي - زليتن - مسلاتة - ماجر - غنيمة - قصر الأخيار - العمامرة- ترهونة","pct":2.3},{"region":"المناطق الغربية","cities":"مصراتة - تاورغاء - الدافنية – طمينة - قصر أحمد - الكراريم - الزروق","pct":2.4},{"region":"المناطق الغربية","cities":"ككلة - بئر الغنم - العزيزية - الرابطة - العربان - قطيس","pct":2.5},{"region":"المناطق الغربية","cities":"غريان الاصابعة جندوبة -ابوزيان","pct":3.75},{"region":"المناطق الغربية","cities":"زوارة - أبو كماش - زلطن - الجميل - العجيلات - صبراتة - صرمان -","pct":3.1},{"region":"المناطق الغربية","cities":"بني وليد - وادي سوف الجين - شميخ - المردوم","pct":4.0},{"region":"المناطق الغربية","cities":"العسة","pct":3.72},{"region":"المناطق الغربية","cities":"الهيشة - بويرات الحسون - القداحية","pct":4.2},{"region":"المناطق الغربية","cities":"مزدة - نسمة - فاسنو","pct":5.16},{"region":"المناطق الغربية","cities":"جادو - يفرن - الزنتان - القلعة - الرجبان - الرحيبات -","pct":5.28},{"region":"المناطق الغربية","cities":"شكشوك- الرياينة قصر الحاج","pct":4.4},{"region":"المناطق الغربية","cities":"أبو نجيم","pct":6.2},{"region":"المناطق الغربية","cities":"نالوت - كاباو - وازن - طمزين - المجابرة","pct":7.68},{"region":"المناطق الغربية","cities":"الحوامد - الجوش - تيجي - الغزايا - بدر","pct":6.4},{"region":"المناطق الغربية","cities":"القريات","pct":7.5},{"region":"المناطق الغربية","cities":"سيناون - الشويرف","pct":9.84},{"region":"المناطق الغربية","cities":"درج","pct":11.28},{"region":"المناطق الغربية","cities":"غدامس","pct":12.84},{"region":"المناطق الوسطي","cities":"اجدابيا - الزويتينة - سلطان","pct":4.5},{"region":"المناطق الوسطي","cities":"العقيلة - البريقة - بشر","pct":5.4},{"region":"المناطق الوسطي","cities":"سرت - أبو هادي","pct":5.7},{"region":"المناطق الوسطي","cities":"بن جواد - النوفلية - السدرة - رأس لانوف","pct":6.7},{"region":"المناطق الوسطي","cities":"مرادة - الراقوبة","pct":8.9},{"region":"المناطق الوسطي","cities":"الزهراء","pct":9.1},{"region":"المناطق الوسطي","cities":"ودان - سوكنة - هون","pct":9.3},{"region":"المناطق الوسطي","cities":"زلة","pct":10.1},{"region":"المناطق الوسطي","cities":"أوجلة - حقل نفط أمال - أجخرة - حقل نقط النافورة - جالو","pct":10.4},{"region":"المناطق الوسطي","cities":"حقل نفط زلطن - حقل نفط الواحة","pct":10.5},{"region":"المناطق الوسطي","cities":"حقل مياه أبار السرير","pct":13.4},{"region":"المناطق الوسطي","cities":"الفقهاء","pct":13.8},{"region":"المناطق الوسطي","cities":"وادي أبو شبيرم","pct":15.0},{"region":"المناطق الوسطي","cities":"تازربو","pct":15.7},{"region":"المناطق الوسطي","cities":"زيغن","pct":16.1},{"region":"المناطق الوسطي","cities":"الكفرة - الجوف - الطلاب - الهواري","pct":18.1},{"region":"المناطق الوسطي","cities":"ربيانة","pct":19.8},{"region":"المناطق الوسطي","cities":"السارة","pct":22.1},{"region":"المناطق الوسطي","cities":"العوينات","pct":22.5},{"region":"المناطق الشرقية","cities":"بنغازي - الأبيار - دريانة - الكويفية - القوارشة - قمينس - سلوق","pct":2.9},{"region":"المناطق الشرقية","cities":"درنة - سوسة - الفايدية - مرتوبة - البيضاء - كرسة - المخيلي - القبة - اسلنطة - شحات","pct":3.7},{"region":"المناطق الشرقية","cities":"زاوية المسوس","pct":3.8},{"region":"المناطق الشرقية","cities":"المرج - تاكنس - جردس الأحرار - العقورية - الدرسية - قصر ليبيا - مراوة - البياضة","pct":3.9},{"region":"المناطق الشرقية","cities":"طبرق - القعرة - القرضبة - عبد الناصر","pct":5.4},{"region":"المناطق الشرقية","cities":"كم ( 212 ) من اجدابيا الصحراوي","pct":6.1},{"region":"المناطق الشرقية","cities":"امساعد - بئر الأشهب - قصر الجدي - البردي","pct":6.7},{"region":"المناطق الشرقية","cities":"الجغبوب","pct":10.4},{"region":"المناطق الجنوبية","cities":"بيت براك","pct":13.9},{"region":"المناطق الجنوبية","cities":"سبها - تمنهنت","pct":15.0},{"region":"المناطق الجنوبية","cities":"إداري - برقن - ونزريك","pct":15.6},{"region":"المناطق الجنوبية","cities":"أم الأرانب - زويلة - تراغن - الحمراء - غدوة - العوينات ونين","pct":16.5},{"region":"المناطق الجنوبية","cities":"أوباري - جرمة - الغريفة","pct":17.4},{"region":"المناطق الجنوبية","cities":"تمسة","pct":17.8},{"region":"المناطق الجنوبية","cities":"تساوه - مرزق - افارعتبة","pct":18.0},{"region":"المناطق الجنوبية","cities":"القطرون","pct":18.7},{"region":"المناطق الجنوبية","cities":"الويغ","pct":19.9},{"region":"المناطق الجنوبية","cities":"العوينات - تهالا","pct":20.1},{"region":"المناطق الجنوبية","cities":"واو الكبير","pct":20.3},{"region":"المناطق الجنوبية","cities":"واو الناموس","pct":21.8},{"region":"المناطق الجنوبية","cities":"غات - البركت","pct":21.9},{"region":"المناطق الجنوبية","cities":"لاكتر من 3 مواقع بلاتقل مسافة الموقع عم الموقع 50 كيلومتر","pct":3.0}];
+document.getElementById('raTb').innerHTML = RA.map(r => `<tr><td style="text-align:right">${r.region||'—'}</td><td style="text-align:right">${r.cities}</td><td><b style="color:#fcd34d">${r.pct.toFixed(2)}%</b></td></tr>`).join('');
+function checkRetro() {
+  const d = document.getElementById('execDate').value;
+  const el = document.getElementById('retroOut');
+  if (d >= '2026-07-05') el.innerHTML = '<b style="color:#6ee7b7">مؤهل لتطبيق لائحة 2026م</b> (بعد 2026/07/05م)';
+  else el.innerHTML = '<b style="color:#fda4af">غير مؤهل (قبل 2026/07/05م)</b> — يُطبّق سعر العقد/2023';
+}
+function calcBit() {
+  const ref = 5000, cur = parseFloat(document.getElementById('bPrice').value||'0'), qty = parseFloat(document.getElementById('bQty').value||'0');
+  const pct = ((cur - ref)/ref)*100, el = document.getElementById('bitOut');
+  if (Math.abs(pct) > 10) {
+    const ex = cur > ref ? cur - 5500 : cur - 4500;
+    el.innerHTML = `<b style="color:#6ee7b7">يستحق فرق سعر:</b> التغير ${pct.toFixed(2)}% • الفرق للطن فوق العتبة: <b>${ex.toFixed(2)} د.ل</b> • الإجمالي: <b style="color:#fcd34d">${(ex*qty).toLocaleString('en-US',{maximumFractionDigits:2})} د.ل</b>`;
+  } else {
+    el.innerHTML = `<b style="color:#cbd5e1">لا يستحق فرق سعر:</b> التغير ${pct.toFixed(2)}% داخل العتبة المسموحة (±10%).`;
+  }
+}
+checkRetro(); calcBit();
+</script>
+</body>
+</html>
